@@ -1545,22 +1545,56 @@ img {
 
 .project-link {
     display: inline-flex;
-
     align-items: center;
-
+    justify-content: center;
     gap: 7px;
-
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.035);
     color: var(--text);
-
     font-size: 0.72rem;
-
     font-weight: 700;
-
     transition: var(--transition);
 }
 
 .project-link:hover {
-    color: var(--accent);
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.075);
+}
+
+.project-link.project-github {
+    min-width: 92px;
+    min-height: 42px;
+    gap: 8px;
+    padding: 9px 14px;
+    border-color: rgba(255,255,255,0.16);
+    border-radius: 7px;
+    background: #070b12;
+    color: #f7f9fc;
+}
+
+.project-link.project-github:hover {
+    border-color: rgba(255,255,255,0.28);
+    background: #0d1320;
+}
+
+.project-code-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    fill: currentColor;
+}
+
+.project-code-label {
+    font-size: 0.78rem;
+    line-height: 1;
+}
+
+.project-link.project-demo {
+    color: var(--text);
 }
 
 .project-link span {
@@ -1569,6 +1603,11 @@ img {
 
 .project-link:hover span {
     transform: translate(3px, -3px);
+}
+
+.project-link.project-github:hover .project-code-label,
+.project-link.project-github .project-code-label {
+    transform: none;
 }
 
 .project-visual {
@@ -4078,6 +4117,13 @@ img {
     font-size: 0.75rem;
     line-height: 1.5;
     backdrop-filter: blur(18px);
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.tour-guide.is-fleeing .tour-guide-bubble {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .tour-guide-bubble::after {
@@ -4135,6 +4181,7 @@ img {
     width: 88px;
     height: 106px;
     margin-left: auto;
+    transition: left 0.18s ease-out, top 0.18s ease-out;
     animation: tour-guide-float 3.2s ease-in-out infinite;
 }
 

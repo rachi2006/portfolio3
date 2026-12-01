@@ -225,6 +225,7 @@ const tourGuide = document.getElementById("tourGuide");
 const tourGuideBubble = document.getElementById("tourGuideBubble");
 const tourGuideMessage = document.getElementById("tourGuideMessage");
 const tourGuideToggle = document.getElementById("tourGuideToggle");
+const tourGuideRobot = document.querySelector(".tour-guide-robot");
 const tourGuideMessages = {
     home: "This is Rachith’s resume. View it or download a copy using the buttons below.",
     about: "This is Rachith — a B.Tech AI & Data Science student building practical systems.",
@@ -537,6 +538,53 @@ if (tourGuide && tourGuideToggle) {
         const isMuted = tourGuide.classList.toggle("is-muted");
         tourGuideToggle.setAttribute("aria-pressed", isMuted ? "true" : "false");
         tourGuideToggle.textContent = isMuted ? "Show guide" : "Hide guide";
+    });
+}
+
+if (tourGuideRobot && window.matchMedia("(pointer: fine)").matches) {
+    let robotOffsetX = 0;
+    let robotOffsetY = 0;
+    let robotResetTimer = null;
+
+    window.addEventListener("pointermove", event => {
+        window.clearTimeout(robotResetTimer);
+        robotResetTimer = window.setTimeout(() => {
+            robotOffsetX = 0;
+            robotOffsetY = 0;
+            tourGuideRobot.style.left = "0px";
+            tourGuideRobot.style.top = "0px";
+            tourGuide?.classList.remove("is-fleeing");
+        }, 650);
+
+        const robotRect = tourGuideRobot.getBoundingClientRect();
+        const robotCenterX = robotRect.left + robotRect.width / 2;
+        const robotCenterY = robotRect.top + robotRect.height / 2;
+        const distanceX = robotCenterX - event.clientX;
+        const distanceY = robotCenterY - event.clientY;
+        const distance = Math.hypot(distanceX, distanceY);
+        const escapeRadius = 170;
+
+        if (distance >= escapeRadius) {
+            return;
+        }
+
+        tourGuide?.classList.add("is-fleeing");
+
+        const directionX = distanceX / (distance || 1);
+        const directionY = distanceY / (distance || 1);
+        const escapeDistance = 18 + (escapeRadius - distance) * 0.18;
+
+        robotOffsetX = Math.max(
+            -110,
+            Math.min(110, robotOffsetX + directionX * escapeDistance)
+        );
+        robotOffsetY = Math.max(
+            -50,
+            Math.min(50, robotOffsetY + directionY * escapeDistance)
+        );
+
+        tourGuideRobot.style.left = `${robotOffsetX}px`;
+        tourGuideRobot.style.top = `${robotOffsetY}px`;
     });
 }
 
