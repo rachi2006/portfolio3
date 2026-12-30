@@ -29,7 +29,7 @@
         rel="stylesheet"
     >
 
-    <link rel="stylesheet" href="css/style.css?v=11">
+    <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 
 <body>
@@ -339,12 +339,8 @@
                             <span>Data Science</span>
                             <span>Data Engineering</span>
                             <span>Backend</span>
-                            <span>Java</span>
-                            <span>DSA</span>
                             <span>AWS</span>
                             <span>AI</span>
-
-                        </div>
 
                     </div>
 
@@ -580,9 +576,7 @@
                         <div class="skill-list">
 
                             <span>Python</span>
-                            <span>Java</span>
                             <span>OOP</span>
-                            <span>DSA</span>
 
                         </div>
 
@@ -712,12 +706,12 @@
 
                         <div>
                             <span>02</span>
-                            Java + DSA
+                            Data Engineering
                         </div>
 
                         <div>
                             <span>03</span>
-                            Data Engineering
+                            Backend Development
                         </div>
 
                         <div>
@@ -847,6 +841,8 @@
                         </div>
                     </article>
 
+                    </div>
+
                 </div>
 
             </div>
@@ -862,6 +858,8 @@
 
             <div class="section-container">
 
+                <div class="projects-main-view">
+
                 <div class="section-heading reveal">
 
                     <span class="section-number">
@@ -869,13 +867,13 @@
                     </span>
 
                     <h2>
-                        Things I've
-                        <span>built.</span>
+                        Selected
+                        <span>work.</span>
                     </h2>
 
                     <p>
-                        Practical projects where concepts become
-                        working systems.
+                        AI, data and developer tools shaped into practical,
+                        working products.
                     </p>
 
                 </div>
@@ -1262,6 +1260,101 @@
 
                     </article>
 
+                    <div class="category-projects-row">
+
+                    <!-- NORMAL PROJECTS -->
+
+                    <article
+                        class="project-card category-card normal-category glass-card reveal"
+                        data-open-normal-projects
+                    >
+                        <div class="project-card-header">
+                            <span>05 / CATEGORY</span>
+                            <span>APPLICATIONS</span>
+                        </div>
+                        <div class="category-project-visual normal-project-visual" aria-label="Normal projects category placeholder">
+                            <div class="normal-preview-head">
+                                <span><i></i> APPLICATIONS</span>
+                                <b>02 PROJECTS</b>
+                            </div>
+                            <div class="normal-preview-grid">
+                                <div class="mini-project mini-learn">
+                                    <div class="mini-project-icon">LS</div>
+                                    <div>
+                                        <span>LEARN SKILLS</span>
+                                        <strong>Learning Roadmap</strong>
+                                    </div>
+                                </div>
+                                <div class="mini-project mini-nova">
+                                    <div class="mini-project-icon">N</div>
+                                    <div>
+                                        <span>NOVA AI</span>
+                                        <strong>Personal Assistant</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Normal Projects</h3>
+                        <p>Contains Learn Skills and NOVA AI.</p>
+                        <div class="project-stack">
+                            <span>Learn Skills</span>
+                            <span>NOVA AI</span>
+                        </div>
+                        <div class="project-links-row">
+                            <a href="#normalProjectsView" class="project-link category-placeholder" data-open-normal-projects>
+                                Open projects
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+
+                    <!-- TECH PROJECTS -->
+
+                    <article
+                        class="project-card category-card tech-category glass-card reveal"
+                        data-open-tech-projects
+                    >
+                        <div class="project-card-header">
+                            <span>06 / CATEGORY</span>
+                            <span>ADVANCED ENGINEERING</span>
+                        </div>
+                        <div class="category-project-visual tech-project-visual" aria-label="Tech projects category placeholder">
+                            <div class="tech-preview-head">
+                                <span><i></i> ENGINEERING LAB</span>
+                                <b>02 PROJECTS</b>
+                            </div>
+                            <div class="tech-preview-grid">
+                                <div class="mini-project mini-devmind">
+                                    <div class="mini-project-icon"><span></span></div>
+                                    <div>
+                                        <span>DEVMIND</span>
+                                        <strong>Developer Intelligence</strong>
+                                    </div>
+                                </div>
+                                <div class="mini-project mini-forecast">
+                                    <div class="mini-chart"><i></i><i></i><i></i><i></i></div>
+                                    <div>
+                                        <span>FORECASTAI</span>
+                                        <strong>Sales Intelligence</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Tech Projects</h3>
+                        <p>Advanced AI and data systems built around developer insight and predictive analysis.</p>
+                        <div class="project-stack">
+                            <span>DevMind</span>
+                            <span>ForecastAI</span>
+                        </div>
+                        <div class="project-links-row">
+                            <a href="#techProjectsView" class="project-link category-placeholder" data-open-tech-projects>
+                                Open projects
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </article>
+
                 </div>
 
 
@@ -1284,6 +1377,42 @@
                         <span>↗</span>
                     </a>
 
+                </div>
+
+                </div>
+
+                <div class="normal-projects-view" id="normalProjectsView" hidden>
+                    <div class="normal-projects-toolbar">
+                        <a href="#projects" class="btn btn-secondary normal-projects-back" data-back-to-projects>
+                            <span>←</span>
+                            Back to Projects
+                        </a>
+                    </div>
+
+                    <div class="normal-projects-heading">
+                        <span class="section-number">05 / NORMAL PROJECTS</span>
+                        <h2>Normal <span>Projects</span></h2>
+                        <p>General software applications and practical builds.</p>
+                    </div>
+
+                    <div class="normal-projects-grid" id="normalProjectsGrid"></div>
+                </div>
+
+                <div class="tech-projects-view" id="techProjectsView" hidden>
+                    <div class="tech-projects-toolbar">
+                        <a href="#projects" class="btn btn-secondary tech-projects-back" data-back-tech-to-projects>
+                            <span>←</span>
+                            Back to Projects
+                        </a>
+                    </div>
+
+                    <div class="tech-projects-heading">
+                        <span class="section-number">06 / TECH PROJECTS</span>
+                        <h2>Tech <span>Projects</span></h2>
+                        <p>AI, data and advanced engineering work.</p>
+                    </div>
+
+                    <div class="tech-projects-grid" id="techProjectsGrid"></div>
                 </div>
 
             </div>
@@ -1354,7 +1483,7 @@
 
                         <p>
                             Data Science, Backend Development,
-                            Java & DSA, Cloud and AI — while
+                            Cloud and AI — while
                             strengthening my foundations in Python,
                             SQL and data engineering.
                         </p>
@@ -1742,7 +1871,7 @@
     </footer>
 
 
-    <script src="js/script.js?v=8"></script>
+    <script src="js/script.js?v=23"></script>
 
 </body>
 </html>

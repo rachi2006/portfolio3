@@ -243,7 +243,7 @@ let lastGuideMessage = tourGuideMessage ? tourGuideMessage.textContent : "";
 let guideTypingTimer = null;
 let resumeCueActive = false;
 let guideIntroActive = true;
-const guideIntroDuration = 4500;
+const guideIntroDuration = 3000;
 let activeJourneyItem = null;
 const journeyGuideMessages = [
     "He started in 2024 by building programming fundamentals and exploring AI and Data Science.",
@@ -258,7 +258,7 @@ let activeDirectionIndex = 0;
 let activeProjectCard = null;
 let activeProjectIndex = 0;
 const skillGuideMessages = [
-    "Programming is the foundation: Python, Java, object-oriented programming and DSA.",
+    "Programming is the foundation: Python and object-oriented programming.",
     "Data Science turns information into insight with NumPy, Pandas, SQL and Excel.",
     "Backend development helps him build useful web applications, APIs and services.",
     "Databases support the systems he builds, from SQL foundations to MongoDB Atlas.",
@@ -267,7 +267,7 @@ const skillGuideMessages = [
 ];
 const directionGuideMessages = [
     "He enjoys building intelligent applications that combine AI, data and backend systems to solve real problems.",
-    "Right now, he is learning across AI, Data, Engineering, Java, DSA, Cloud, Python and SQL.",
+    "Right now, he is learning across AI, Data, Engineering, Cloud, Python and SQL.",
     "His goal is to become a strong AI and Data professional who can build scalable intelligent systems."
 ];
 
@@ -291,9 +291,18 @@ function getProjectCards() {
 function getProjectGuideMessage(card, index) {
     const name = card.querySelector("h3")?.textContent.trim() || "this project";
     const projectStatus = card.querySelector(".project-status");
+    const isCategoryCard = card.classList.contains("category-card");
+
+    if (isCategoryCard) {
+        const description = card.querySelector("p")?.textContent
+            .replace(/\s+/g, " ")
+            .trim();
+
+        return `${name}. ${description || "Open this category to explore its projects."}`;
+    }
 
     if (projectStatus) {
-        return `Project ${index + 1}, ${name}. Currently learning and building.`;
+        return `${name}. Currently learning and building.`;
     }
 
     const description = card.querySelector(".project-description, p")?.textContent
@@ -319,7 +328,7 @@ function getProjectGuideMessage(card, index) {
         ? ` You can ${actions.join(" and ")} using the links on the card.`
         : "";
 
-    return `Project ${index + 1}, ${name}. ${description || "A practical project in Rachith’s learning journey."}${actionMessage}`;
+    return `${name}. ${description || "A practical project in Rachith’s learning journey."}${actionMessage}`;
 }
 
 function moveTourGuide() {
@@ -497,7 +506,7 @@ function readTourGuideMessage(message) {
                 tourGuide.classList.remove("is-reading");
             }
         }
-    }, 24);
+    }, 12);
 }
 
 const tourGuideObserver = new IntersectionObserver(
@@ -554,7 +563,7 @@ if (tourGuideRobot && window.matchMedia("(pointer: fine)").matches) {
             tourGuideRobot.style.left = "0px";
             tourGuideRobot.style.top = "0px";
             tourGuide?.classList.remove("is-fleeing");
-        }, 650);
+        }, 500);
 
         const robotRect = tourGuideRobot.getBoundingClientRect();
         const robotCenterX = robotRect.left + robotRect.width / 2;
@@ -698,6 +707,182 @@ revealElements.forEach(element => {
 document.querySelectorAll(".hero .reveal").forEach(element => {
     element.classList.add("revealed");
 });
+
+/* =========================================================
+   NORMAL PROJECTS CONTAINER
+========================================================= */
+
+const normalProjectsSection = document.getElementById("projects");
+
+if (normalProjectsSection) {
+    const mainProjectsView = normalProjectsSection.querySelector(".projects-main-view");
+    const normalProjectsView = normalProjectsSection.querySelector("#normalProjectsView");
+    const normalProjectsGrid = normalProjectsSection.querySelector("#normalProjectsGrid");
+    const techProjectsView = normalProjectsSection.querySelector("#techProjectsView");
+    const techProjectsGrid = normalProjectsSection.querySelector("#techProjectsGrid");
+    const projectsContainer = normalProjectsSection.querySelector(".section-container");
+    const learnSkillsCard = normalProjectsSection.querySelector(".learn-card");
+    const novaCard = normalProjectsSection.querySelector(".nova-card");
+    const devMindCard = normalProjectsSection.querySelector(".project-featured");
+    const forecastCard = normalProjectsSection.querySelector(".forecast-card");
+
+    if (projectsContainer && normalProjectsView) {
+        projectsContainer.appendChild(normalProjectsView);
+    }
+
+    if (projectsContainer && techProjectsView) {
+        projectsContainer.appendChild(techProjectsView);
+    }
+
+    if (normalProjectsGrid && learnSkillsCard && novaCard) {
+        normalProjectsGrid.appendChild(learnSkillsCard);
+        normalProjectsGrid.appendChild(novaCard);
+
+        revealObserver.observe(learnSkillsCard);
+        revealObserver.observe(novaCard);
+    }
+
+    if (techProjectsGrid && devMindCard && forecastCard) {
+        techProjectsGrid.appendChild(devMindCard);
+        techProjectsGrid.appendChild(forecastCard);
+
+        revealObserver.observe(devMindCard);
+        revealObserver.observe(forecastCard);
+    }
+
+    const openNormalProjects = () => {
+        if (!mainProjectsView || !normalProjectsView) {
+            return;
+        }
+
+        mainProjectsView.hidden = true;
+        normalProjectsView.hidden = false;
+
+        [learnSkillsCard, novaCard].forEach(card => {
+            card?.classList.add("revealed");
+        });
+
+        normalProjectsView.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            block: "start"
+        });
+    };
+
+    window.openNormalProjectsContainer = () => {
+        const mainView = document.querySelector(".projects-main-view");
+        const containerView = document.querySelector("#normalProjectsView");
+
+        if (!mainView || !containerView) {
+            return;
+        }
+
+        mainView.hidden = true;
+        containerView.hidden = false;
+        history.replaceState(null, "", "#normalProjectsView");
+
+        document.querySelectorAll("#normalProjectsGrid .project-card").forEach(card => {
+            card.classList.add("revealed");
+        });
+
+        containerView.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            block: "start"
+        });
+    };
+
+    window.openTechProjectsContainer = () => {
+        const mainView = document.querySelector(".projects-main-view");
+        const containerView = document.querySelector("#techProjectsView");
+
+        if (!mainView || !containerView) {
+            return;
+        }
+
+        mainView.hidden = true;
+        containerView.hidden = false;
+        history.replaceState(null, "", "#techProjectsView");
+
+        document.querySelectorAll("#techProjectsGrid .project-featured, #techProjectsGrid .forecast-card").forEach(card => {
+            card.classList.add("revealed");
+        });
+
+        containerView.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            block: "start"
+        });
+    };
+
+    window.closeNormalProjectsContainer = () => {
+        const mainView = document.querySelector(".projects-main-view");
+        const containerView = document.querySelector("#normalProjectsView");
+
+        if (!mainView || !containerView) {
+            return;
+        }
+
+        containerView.hidden = true;
+        mainView.hidden = false;
+        history.replaceState(null, "", "#projects");
+        mainView.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            block: "start"
+        });
+    };
+
+    window.closeTechProjectsContainer = () => {
+        const mainView = document.querySelector(".projects-main-view");
+        const containerView = document.querySelector("#techProjectsView");
+
+        if (!mainView || !containerView) {
+            return;
+        }
+
+        containerView.hidden = true;
+        mainView.hidden = false;
+        history.replaceState(null, "", "#projects");
+        mainView.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            block: "start"
+        });
+    };
+
+    normalProjectsSection.addEventListener("click", event => {
+        const normalTrigger = event.target.closest("[data-open-normal-projects]");
+        const techTrigger = event.target.closest("[data-open-tech-projects]");
+        const normalBack = event.target.closest("[data-back-to-projects]");
+        const techBack = event.target.closest("[data-back-tech-to-projects]");
+
+        if (normalTrigger) {
+            event.preventDefault();
+            window.openNormalProjectsContainer();
+        } else if (techTrigger) {
+            event.preventDefault();
+            window.openTechProjectsContainer();
+        } else if (normalBack) {
+            event.preventDefault();
+            window.closeNormalProjectsContainer();
+        } else if (techBack) {
+            event.preventDefault();
+            window.closeTechProjectsContainer();
+        }
+    });
+
+    if (window.location.hash === "#normalProjectsView") {
+        window.openNormalProjectsContainer();
+    } else if (window.location.hash === "#techProjectsView") {
+        window.openTechProjectsContainer();
+    }
+}
 
 
 /* =========================================================
